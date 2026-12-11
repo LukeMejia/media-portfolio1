@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luke Mejia — Media Production &amp; Line Producing Portfolio</title>
+
+  <!-- Google Fonts: Inter (Editorial UI) & Courier Prime (Screenplay/Script) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0f1115',
+            charcoal: '#161920',
+            slatepanel: '#1d222c',
+            paper: '#f8f7f4',
+            paperdark: '#eceae4',
+            amberprod: '#d4a853',
+            amberdim: '#b0883a',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            script: ['"Courier Prime"', 'Courier', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom Editorial & Book-Spread Styling */
+    body {
+      background-color: #0f1115;
+      color: #e6e8ec;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Subtle film-grain / studio hairline borders */
+    .hairline {
+      border-color: rgba(255, 255, 255, 0.09);
+    }
+
+    /* Book spread realistic center spine shadow */
+    .book-left-page {
+      box-shadow: inset -18px 0 24px -14px rgba(0, 0, 0, 0.28);
+    }
+    .book-right-page {
+      box-shadow: inset 18px 0 24px -14px rgba(0, 0, 0, 0.28);
+    }
+    .book-cover-shadow {
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 10px 0 18px -10px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Fade transition for SPA sections */
+    .section-view {
+      display: none;
+      animation: fadeIn 0.22s ease-out;
+    }
+    .section-view.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Script Breakdown Highlight Tokens */
+    .hl-cast { background-color: rgba(220, 38, 38, 0.16); border-bottom: 2px solid #dc2626; color: #991b1b; font-weight: 700; padding: 0 2px; }
+    .hl-extras { background-color: rgba(22, 163, 74, 0.16); border-bottom: 2px solid #16a34a; color: #166534; font-weight: 700; padding: 0 2px; }
+    .hl-props { background-color: rgba(124, 58, 237, 0.16); border-bottom: 2px solid #7c3aed; color: #5b21b6; font-weight: 700; padding: 0 2px; }
+    .hl-wardrobe { border: 1.5px solid #ea580c; border-radius: 9999px; color: #9a3412; font-weight: 700; padding: 0 5px; }
+    .hl-set { background-color: rgba(147, 51, 234, 0.14); border-bottom: 2px solid #9333ea; color: #6b21a8; font-weight: 700; padding: 0 2px; }
+    .hl-vehicles { background-color: rgba(219, 39, 119, 0.16); border-bottom: 2px solid #db2777; color: #9d174d; font-weight: 700; padding: 0 2px; }
+    .hl-sfx { background-color: rgba(37, 99, 235, 0.16); border-bottom: 2px solid #2563eb; color: #1e40af; font-weight: 700; padding: 0 2px; }
+
+    /* Print optimization for Resume & Call Sheet */
+    @media print {
+      body { background: #ffffff; color: #000000; }
+      header, footer, .no-print { display: none !important; }
+      .print-surface { box-shadow: none !important; border: none !important; margin: 0 !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amberprod/30 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR (PERSISTENT)                                       -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b hairline no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand / Owner Name -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-8 h-8 rounded bg-amberprod/15 border border-amberprod/40 flex items-center justify-center text-amberprod font-semibold text-xs tracking-widest group-hover:bg-amberprod group-hover:text-obsidian transition-colors">
+            LM
+          </div>
+          <div>
+            <div class="text-sm font-semibold tracking-[0.18em] text-white uppercase">Luke Mejia</div>
+            <div class="text-[10px] tracking-[0.14em] text-zinc-400 uppercase">Media Production Portfolio</div>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+          <button data-nav="home" onclick="navigateTo('home')" class="nav-btn px-3 py-2 rounded-md text-xs font-medium tracking-wider uppercase text-zinc-300 hover:text-white hover:bg-white/5 transition">Home</button>
+          <button data-nav="resume" onclick="navigateTo('resume')" class="nav-btn px-3 py-2 rounded-md text-xs font-medium tracking-wider uppercase text-zinc-300 hover:text-white hover:bg-white/5 transition">Resume</button>
+          <button data-nav="commercial" onclick="navigateTo('commercial')" class="nav-btn px-3 py-2 rounded-md text-xs font-medium tracking-wider uppercase text-zinc-300 hover:text-white hover:bg-white/5 transition">TV Commercial</button>
+          <button data-nav="budget" onclick="navigateTo('budget')" class="nav-btn px-3 py-2 rounded-md text-xs font-medium tracking-wider uppercase text-zinc-300 hover:text-white hover:bg-white/5 transition">AICP Budget</button>
+          <button data-nav="theatrical" onclick="navigateTo('theatrical')" class="nav-btn px-3 py-2 rounded-md text-xs font-medium tracking-wider uppercase text-zinc-300 hover:text-white hover:bg-white/5 transition">Theatrical Project</button>
+          <button data-nav="callsheet" onclick="navigateTo('callsheet')" class="nav-btn px-3 py-2 rounded-md text-xs font-medium tracking-wider uppercase text-amberprod hover:bg-amberprod/10 transition">Call Sheet</button>
+        </nav>
+
+        <!-- Right Utility: Placeholder Mode Badge + Mobile Menu Button -->
+        <div class="flex items-center gap-2">
+          <button onclick="openSetupModal()" class="hidden sm:inline-flex items-center gap-2 px-2.5 py-1.5 rounded-md bg-amberprod/10 border border-amberprod/30 text-[11px] font-medium text-amberprod hover:bg-amberprod/20 transition" title="How to replace placeholders with your real files">
+            <span class="w-1.5 h-1.5 rounded-full bg-amberprod"></span>
+            Placeholder Mode
+          </button>
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-md text-zinc-300 hover:text-white hover:bg-white/10 focus:outline-none" aria-label="Toggle menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t hairline bg-charcoal px-4 py-3 space-y-1">
+      <button data-nav="home" onclick="navigateTo('home'); toggleMobileMenu(false)" class="nav-btn block w-full text-left px-3 py-2.5 rounded-md text-xs font-medium tracking-wider uppercase text-zinc-200 hover:bg-white/5">Home / Title Page</button>
+      <button data-nav="resume" onclick="navigateTo('resume'); toggleMobileMenu(false)" class="nav-btn block w-full text-left px-3 py-2.5 rounded-md text-xs font-medium tracking-wider uppercase text-zinc-200 hover:bg-white/5">Media-Forward Resume</button>
+      <button data-nav="commercial" onclick="navigateTo('commercial'); toggleMobileMenu(false)" class="nav-btn block w-full text-left px-3 py-2.5 rounded-md text-xs font-medium tracking-wider uppercase text-zinc-200 hover:bg-white/5">Television Commercial</button>
+      <button data-nav="budget" onclick="navigateTo('budget'); toggleMobileMenu(false)" class="nav-btn block w-full text-left px-3 py-2.5 rounded-md text-xs font-medium tracking-wider uppercase text-zinc-200 hover:bg-white/5">AICP 2023 Budget</button>
+      <button data-nav="theatrical" onclick="navigateTo('theatrical'); toggleMobileMenu(false)" class="nav-btn block w-full text-left px-3 py-2.5 rounded-md text-xs font-medium tracking-wider uppercase text-zinc-200 hover:bg-white/5">Theatrical Script Project</button>
+      <button data-nav="callsheet" onclick="navigateTo('callsheet'); toggleMobileMenu(false)" class="nav-btn block w-full text-left px-3 py-2.5 rounded-md text-xs font-medium tracking-wider uppercase text-amberprod hover:bg-amberprod/10">Extra Credit: Typed Call Sheet</button>
+      <button onclick="openSetupModal(); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 text-[11px] text-amberprod/90 border-t hairline mt-2 pt-2">Placeholder Mode — How to Swap Files</button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT CONTAINER                                                -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+    <!-- =================================================================== -->
+    <!-- 1. LANDING PAGE ("HOME / TITLE PAGE")                               -->
+    <!-- =================================================================== -->
+    <section id="section-home" class="section-view active space-y-12">
+      <!-- Hero Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Left: Editorial Identity -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-white/5 border hairline text-[11px] tracking-[0.2em] uppercase text-amberprod">
+            <span>Houston, TX</span>
+            <span class="text-zinc-600">/</span>
+            <span>Film, TV &amp; Media Production</span>
+          </div>
+
+          <div class="space-y-3">
+            <h1 class="text-4xl sm:text-6xl font-semibold tracking-tight text-white leading-[1.05]">
+              LUKE MEJIA
+            </h1>
+            <p class="text-lg sm:text-xl font-light text-zinc-300 tracking-wide">
+              Media Production &amp; Line Producing Portfolio
+            </p>
+          </div>
+
+          <p id="hero-bio" class="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-2xl">
+            <!-- Populated from PORTFOLIO_DATA.profile.bio -->
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button onclick="navigateTo('theatrical')" class="px-5 py-3 rounded-md bg-amberprod text-obsidian text-xs font-semibold tracking-wider uppercase hover:bg-amberprod/90 transition">
+              Open Theatrical Script Book
+            </button>
+            <button onclick="navigateTo('resume')" class="px-5 py-3 rounded-md bg-white/5 border hairline text-white text-xs font-medium tracking-wider uppercase hover:bg-white/10 transition">
+              View Media-Forward Resume
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Visual Portrait / Production Still Placeholder -->
+        <div class="lg:col-span-5">
+          <div id="hero-image-container" class="relative aspect-[4/5] w-full rounded-lg overflow-hidden bg-charcoal border hairline flex flex-col items-center justify-center p-8 text-center group">
+            <!-- Decorative viewfinder corners -->
+            <div class="absolute top-4 left-4 w-5 h-5 border-t-2 border-l-2 border-amberprod/60"></div>
+            <div class="absolute top-4 right-4 w-5 h-5 border-t-2 border-r-2 border-amberprod/60"></div>
+            <div class="absolute bottom-4 left-4 w-5 h-5 border-b-2 border-l-2 border-amberprod/60"></div>
+            <div class="absolute bottom-4 right-4 w-5 h-5 border-b-2 border-r-2 border-amberprod/60"></div>
+
+            <div class="space-y-3 max-w-xs">
+              <div class="text-[10px] font-script tracking-[0.25em] uppercase text-amberprod">Hero Visual Frame</div>
+              <div class="text-sm font-medium text-zinc-200">Replace with your hero portrait or behind-the-scenes still</div>
+              <p class="text-xs text-zinc-500 leading-relaxed">
+                Set <code class="text-amberprod/90 font-script">profile.heroImage</code> in <code class="text-zinc-300 font-script">PORTFOLIO_DATA</code> to a JPG/PNG path (e.g., <code class="text-zinc-400">assets/luke-bts.jpg</code>).
+              </p>
+            </div>
+
+            <div class="absolute bottom-5 inset-x-6 flex items-center justify-between text-[10px] font-script text-zinc-500 uppercase tracking-widest">
+              <span>24 FPS</span>
+              <span>16:9 / 4:5</span>
+              <span>HOUSTON, TX</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="border-t hairline pt-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+          <div>
+            <div class="text-[11px] font-script tracking-[0.22em] uppercase text-amberprod">Portfolio Index</div>
+            <h2 class="text-xl sm:text-2xl font-semibold text-white mt-1">Production Dossier &amp; Coursework</h2>
+          </div>
+          <p class="text-xs text-zinc-400">Select any module below for direct 1-click access.</p>
+        </div>
+
+        <!-- 5 Main Portfolio Navigation Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Card 1: Media-Forward Resume -->
+          <button onclick="navigateTo('resume')" class="text-left p-6 rounded-lg bg-charcoal border hairline hover:border-amberprod/60 hover:bg-slatepanel/70 transition group flex flex-col justify-between min-h-[168px]">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-script tracking-widest uppercase text-amberprod">01 / Profile</span>
+              <span class="text-zinc-500 group-hover:text-amberprod group-hover:translate-x-1 transition">&rarr;</span>
+            </div>
+            <div class="mt-6">
+              <h3 class="text-lg font-semibold text-white">Media-Forward Resume</h3>
+              <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Production credits, education, scheduling &amp; budgeting skills, and downloadable PDF resume.</p>
+            </div>
+          </button>
+
+          <!-- Card 2: Television Commercial -->
+          <button onclick="navigateTo('commercial')" class="text-left p-6 rounded-lg bg-charcoal border hairline hover:border-amberprod/60 hover:bg-slatepanel/70 transition group flex flex-col justify-between min-h-[168px]">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-script tracking-widest uppercase text-amberprod">02 / Commercial</span>
+              <span class="text-zinc-500 group-hover:text-amberprod group-hover:translate-x-1 transition">&rarr;</span>
+            </div>
+            <div class="mt-6">
+              <h3 class="text-lg font-semibold text-white">Television Commercial</h3>
+              <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Color-coded commercial script with breakdown legend and structured breakdown sheet.</p>
+            </div>
+          </button>
+
+          <!-- Card 3: AICP 2023 Budget -->
+          <button onclick="navigateTo('budget')" class="text-left p-6 rounded-lg bg-charcoal border hairline hover:border-amberprod/60 hover:bg-slatepanel/70 transition group flex flex-col justify-between min-h-[168px]">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-script tracking-widest uppercase text-amberprod">03 / Budgets</span>
+              <span class="text-zinc-500 group-hover:text-amberprod group-hover:translate-x-1 transition">&rarr;</span>
+            </div>
+            <div class="mt-6">
+              <h3 class="text-lg font-semibold text-white">AICP 2023 Budget</h3>
+              <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Full AICP packet with Banner, Pre-Prod, Crew, 1.25% Insurance, and 20% Production Company Fee.</p>
+            </div>
+          </button>
+
+          <!-- Card 4: Theatrical Script Project -->
+          <button onclick="navigateTo('theatrical')" class="text-left p-6 rounded-lg bg-charcoal border hairline hover:border-amberprod/60 hover:bg-slatepanel/70 transition group flex flex-col justify-between min-h-[168px] sm:col-span-2 lg:col-span-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-script tracking-widest uppercase text-amberprod">04 / Theatrical Production Packet</span>
+              <span class="text-zinc-500 group-hover:text-amberprod group-hover:translate-x-1 transition">&rarr;</span>
+            </div>
+            <div class="mt-6">
+              <h3 class="text-lg font-semibold text-white">Theatrical Script Project</h3>
+              <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed max-w-xl">Interactive book-form color-coded script (facing notes &amp; script pages) plus Actors DOOD, Cast List, Location List, Shooting Schedule / Oneliner, and Stripboard.</p>
+            </div>
+          </button>
+
+          <!-- Card 5: Extra Credit Call Sheet -->
+          <button onclick="navigateTo('callsheet')" class="text-left p-6 rounded-lg bg-charcoal border border-amberprod/35 hover:border-amberprod hover:bg-slatepanel/70 transition group flex flex-col justify-between min-h-[168px]">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-script tracking-widest uppercase text-amberprod">05 / Extra Credit</span>
+              <span class="text-amberprod group-hover:translate-x-1 transition">&rarr;</span>
+            </div>
+            <div class="mt-6">
+              <h3 class="text-lg font-semibold text-white">Typed Call Sheet</h3>
+              <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Typed production call sheet for a selected shoot day from the theatrical stripboard.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. MEDIA-FORWARD RESUME                                             -->
+    <!-- =================================================================== -->
+    <section id="section-resume" class="section-view space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b hairline pb-5">
+        <div>
+          <div class="text-[11px] font-script tracking-[0.22em] uppercase text-amberprod">Section 01</div>
+          <h2 class="text-2xl sm:text-3xl font-semibold text-white mt-1">Media-Forward Resume</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button onclick="window.print()" class="px-4 py-2 rounded-md bg-white/5 border hairline text-xs font-medium text-zinc-200 hover:bg-white/10 transition">
+            Print Resume
+          </button>
+          <a id="resume-pdf-btn" href="#" target="_blank" rel="noopener" onclick="handlePlaceholderDownload(event, 'resume.pdfUrl', 'Resume PDF')" class="px-4 py-2 rounded-md bg-amberprod text-obsidian text-xs font-semibold tracking-wider uppercase hover:bg-amberprod/90 transition">
+            View / Download PDF Resume
+          </a>
+        </div>
+      </div>
+
+      <!-- Structured Paper Resume Surface -->
+      <div class="bg-paper text-zinc-900 rounded-lg shadow-2xl p-6 sm:p-10 lg:p-12 print-surface">
+        <div class="flex flex-col md:flex-row md:items-end justify-between border-b-2 border-zinc-900 pb-5 gap-4">
+          <div>
+            <h3 class="text-3xl font-bold tracking-tight text-zinc-950 uppercase">Luke Mejia</h3>
+            <p class="text-sm font-medium text-zinc-600 mt-1">Film, Television &amp; Media Production &bull; Line Producing &amp; Scheduling</p>
+          </div>
+          <div class="text-xs text-zinc-600 md:text-right space-y-0.5 font-script">
+            <div>Houston, TX</div>
+            <div id="resume-email">luke.mejia@example.com</div>
+            <div id="resume-phone">(713) 555-0199</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8">
+          <!-- Left Main Column: Production Experience & Education -->
+          <div class="lg:col-span-8 space-y-8">
+            <div>
+              <h4 class="text-xs font-bold tracking-[0.2em] uppercase text-zinc-500 border-b border-zinc-300 pb-1.5 mb-4">Production Experience &amp; Credits</h4>
+              <div id="resume-experience-list" class="space-y-5">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div>
+              <h4 class="text-xs font-bold tracking-[0.2em] uppercase text-zinc-500 border-b border-zinc-300 pb-1.5 mb-4">Education</h4>
+              <div id="resume-education-list" class="space-y-4">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Sidebar: Technical Skills & Honors -->
+          <div class="lg:col-span-4 space-y-8">
+            <div>
+              <h4 class="text-xs font-bold tracking-[0.2em] uppercase text-zinc-500 border-b border-zinc-300 pb-1.5 mb-4">Technical &amp; Production Skills</h4>
+              <div id="resume-skills-list" class="space-y-3 text-xs text-zinc-700">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div>
+              <h4 class="text-xs font-bold tracking-[0.2em] uppercase text-zinc-500 border-b border-zinc-300 pb-1.5 mb-4">Honors &amp; Leadership</h4>
+              <ul id="resume-honors-list" class="space-y-2 text-xs text-zinc-700 list-disc pl-4">
+                <!-- Populated by JS -->
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Embedded PDF/JPG Document Preview Container -->
+      <div class="bg-charcoal border hairline rounded-lg p-5 sm:p-6 no-print">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-sm font-semibold text-white">Embedded Resume Document Preview</h3>
+            <p class="text-xs text-zinc-400">Add your PDF or JPG path to <code class="font-script text-amberprod">PORTFOLIO_DATA.resume.pdfUrl</code> to display your designed resume file directly below.</p>
+          </div>
+        </div>
+        <div id="resume-embed-slot" class="rounded-md bg-obsidian border border-dashed border-zinc-700 p-8 text-center text-xs text-zinc-400">
+          No external Resume PDF/JPG linked yet. The structured Media-Forward Resume above is active.
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. TELEVISION COMMERCIAL                                            -->
+    <!-- =================================================================== -->
+    <section id="section-commercial" class="section-view space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b hairline pb-5">
+        <div>
+          <div class="text-[11px] font-script tracking-[0.22em] uppercase text-amberprod">Section 02</div>
+          <h2 class="text-2xl sm:text-3xl font-semibold text-white mt-1">Television Commercial</h2>
+        </div>
+
+        <!-- Sub-navigation Buttons -->
+        <div class="inline-flex rounded-md bg-charcoal border hairline p-1">
+          <button id="comm-tab-script" onclick="switchCommercialTab('script')" class="px-4 py-2 rounded text-xs font-semibold tracking-wider uppercase bg-amberprod text-obsidian transition">
+            Color-Coded Script
+          </button>
+          <button id="comm-tab-breakdown" onclick="switchCommercialTab('breakdown')" class="px-4 py-2 rounded text-xs font-medium tracking-wider uppercase text-zinc-300 hover:text-white transition">
+            Breakdown Sheet
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-view A: Color-Coded Commercial Script -->
+      <div id="comm-view-script" class="space-y-6">
+        <!-- Standard Breakdown Color Key -->
+        <div class="bg-charcoal border hairline rounded-lg p-5">
+          <div class="text-[11px] font-script tracking-[0.2em] uppercase text-amberprod mb-3">Standard Script Breakdown Color Key</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2.5 text-xs">
+            <div class="flex items-center gap-2 bg-obsidian/70 px-3 py-2 rounded border hairline"><span class="w-3 h-3 rounded-sm bg-red-600"></span><span class="text-zinc-200">Cast (Red)</span></div>
+            <div class="flex items-center gap-2 bg-obsidian/70 px-3 py-2 rounded border hairline"><span class="w-3 h-3 rounded-sm bg-green-600"></span><span class="text-zinc-200">Extras (Green)</span></div>
+            <div class="flex items-center gap-2 bg-obsidian/70 px-3 py-2 rounded border hairline"><span class="w-3 h-3 rounded-sm bg-violet-600"></span><span class="text-zinc-200">Props (Violet)</span></div>
+            <div class="flex items-center gap-2 bg-obsidian/70 px-3 py-2 rounded border hairline"><span class="w-3 h-3 rounded-full border-2 border-orange-500"></span><span class="text-zinc-200">Wardrobe (Circle)</span></div>
+            <div class="flex items-center gap-2 bg-obsidian/70 px-3 py-2 rounded border hairline"><span class="w-3 h-3 rounded-sm bg-purple-600"></span><span class="text-zinc-200">Set Dressing (Purple)</span></div>
+            <div class="flex items-center gap-2 bg-obsidian/70 px-3 py-2 rounded border hairline"><span class="w-3 h-3 rounded-sm bg-pink-600"></span><span class="text-zinc-200">Vehicles (Pink)</span></div>
+            <div class="flex items-center gap-2 bg-obsidian/70 px-3 py-2 rounded border hairline"><span class="text-amberprod font-bold font-script">*</span><span class="text-zinc-200">Makeup/Hair (Asterisk)</span></div>
+            <div class="flex items-center gap-2 bg-obsidian/70 px-3 py-2 rounded border hairline"><span class="w-3 h-3 rounded-sm bg-blue-600"></span><span class="text-zinc-200">SFX (Blue)</span></div>
+            <div class="flex items-center gap-2 bg-obsidian/70 px-3 py-2 rounded border hairline"><span class="w-3 h-3 rounded-sm bg-amber-600"></span><span class="text-zinc-200">Stunts (Orange)</span></div>
+            <div class="flex items-center gap-2 bg-obsidian/70 px-3 py-2 rounded border hairline"><span class="w-3 h-3 rounded-sm bg-stone-500"></span><span class="text-zinc-200">Sound/Music (Brown)</span></div>
+          </div>
+        </div>
+
+        <!-- Document Viewer Container -->
+        <div id="comm-script-viewer" class="bg-paper text-zinc-900 rounded-lg shadow-xl p-6 sm:p-10 font-script">
+          <!-- Populated by JS: shows real PDF/JPG if provided, else sample color-coded commercial script -->
+        </div>
+      </div>
+
+      <!-- Sub-view B: Commercial Breakdown Sheet -->
+      <div id="comm-view-breakdown" class="hidden space-y-6">
+        <div id="comm-breakdown-viewer" class="bg-paper text-zinc-900 rounded-lg shadow-xl p-6 sm:p-8">
+          <!-- Populated by JS: shows real PDF/JPG if provided, else structured breakdown sheet -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. BUDGETS ("AICP 2023 PACKET — TELEVISION COMMERCIAL BUDGET")      -->
+    <!-- =================================================================== -->
+    <section id="section-budget" class="section-view space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b hairline pb-5">
+        <div>
+          <div class="text-[11px] font-script tracking-[0.22em] uppercase text-amberprod">Section 03</div>
+          <h2 class="text-2xl sm:text-3xl font-semibold text-white mt-1">AICP 2023 Packet — Television Commercial Budget</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="toggle-aicp-summary-btn" onclick="toggleAicpSummary()" class="px-3.5 py-2 rounded-md bg-white/5 border hairline text-xs font-medium text-zinc-200 hover:bg-white/10 transition">
+            Hide Bid Summary
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive AICP Bid Form Summary & Rubric Checklist -->
+      <div id="aicp-summary-panel" class="space-y-6">
+        <!-- Banner Info -->
+        <div class="bg-charcoal border hairline rounded-lg p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div class="text-[11px] font-script tracking-[0.2em] uppercase text-amberprod">AICP Bid Form Banner</div>
+            <span class="text-[11px] px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Required Rubric Item</span>
+          </div>
+          <div id="aicp-banner-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 text-xs">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Editable Cost Breakdown & Auto-Calculated Insurance + 20% Production Company Fee -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-8 bg-paper text-zinc-900 rounded-lg shadow-xl p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-zinc-900 pb-3 mb-5">
+              <div>
+                <h3 class="text-base font-bold uppercase tracking-wider">AICP 2023 Bid Summary (Sections A–K)</h3>
+                <p class="text-xs text-zinc-500">Edit placeholder figures below or in <code class="font-script text-zinc-700">PORTFOLIO_DATA.budget</code> to match your PDF totals.</p>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr class="border-b border-zinc-300 text-zinc-500 uppercase font-script">
+                    <th class="py-2 pr-3">Section</th>
+                    <th class="py-2 pr-3">Description</th>
+                    <th class="py-2 text-right">Amount (USD)</th>
+                  </tr>
+                </thead>
+                <tbody id="aicp-table-body" class="divide-y divide-zinc-200">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right Panel: Required Formulas & Grand Total -->
+          <div class="lg:col-span-4 space-y-4">
+            <div class="bg-charcoal border border-amberprod/40 rounded-lg p-6 space-y-5">
+              <div class="text-[11px] font-script tracking-[0.2em] uppercase text-amberprod">Grand Total Summary</div>
+
+              <div class="space-y-3 text-xs">
+                <div class="flex justify-between text-zinc-300">
+                  <span>Subtotal Direct Costs (Sec. A–K)</span>
+                  <span id="aicp-subtotal-ak" class="font-script font-semibold text-white">$0.00</span>
+                </div>
+
+                <div class="pt-3 border-t hairline space-y-1">
+                  <div class="flex justify-between text-zinc-200 font-medium">
+                    <span>Insurance (1.25%)</span>
+                    <span id="aicp-insurance" class="font-script font-semibold text-amberprod">$0.00</span>
+                  </div>
+                  <p class="text-[11px] text-zinc-400 leading-relaxed">
+                    Calculated at <strong class="text-zinc-200">$1.25 per $100</strong> of net insurable costs (Sections A–K).
+                  </p>
+                </div>
+
+                <div class="pt-3 border-t hairline space-y-1">
+                  <div class="flex justify-between text-zinc-200 font-medium">
+                    <span>Production Company Fee (20%)</span>
+                    <span id="aicp-prod-fee" class="font-script font-semibold text-amberprod">$0.00</span>
+                  </div>
+                  <p class="text-[11px] text-zinc-400 leading-relaxed">
+                    Standardized <strong class="text-zinc-200">20% Markup</strong> on applicable production costs in Sections A–K. Covers corporate overhead, administration, and profit; separate from individual producer &amp; director fees.
+                  </p>
+                </div>
+
+                <div class="pt-4 border-t-2 border-amberprod/50 flex justify-between items-baseline">
+                  <span class="text-sm font-semibold uppercase tracking-wider text-white">Grand Total</span>
+                  <span id="aicp-grand-total" class="text-xl font-script font-bold text-amberprod">$0.00</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rubric Verification Checklist -->
+            <div class="bg-charcoal border hairline rounded-lg p-5 text-xs space-y-2">
+              <div class="text-[11px] font-script tracking-[0.18em] uppercase text-zinc-400 mb-2">AICP Rubric Checklist</div>
+              <div class="flex items-center justify-between text-zinc-300"><span>Banner &amp; Production Details</span><span class="text-emerald-400 font-script">INCLUDED</span></div>
+              <div class="flex items-center justify-between text-zinc-300"><span>Pre-Production (Sec. A–B)</span><span class="text-emerald-400 font-script">INCLUDED</span></div>
+              <div class="flex items-center justify-between text-zinc-300"><span>Shooting Crew (Sec. A–K)</span><span class="text-emerald-400 font-script">INCLUDED</span></div>
+              <div class="flex items-center justify-between text-zinc-300"><span>Insurance ($1.25 / $100)</span><span class="text-emerald-400 font-script">AUTO-CALC</span></div>
+              <div class="flex items-center justify-between text-zinc-300"><span>20% Production Co. Fee</span><span class="text-emerald-400 font-script">AUTO-CALC</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AICP 2023 Packet PDF / JPG Page Viewer -->
+      <div class="bg-charcoal border hairline rounded-lg p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-semibold text-white">AICP 2023 Budget Packet Pages (PDF / JPG Viewer)</h3>
+            <p class="text-xs text-zinc-400">Switch between pages of your exported AICP 2023 packet.</p>
+          </div>
+          <div id="aicp-page-buttons" class="flex flex-wrap gap-1.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <div id="aicp-page-viewer" class="rounded-md bg-obsidian border border-dashed border-zinc-700 min-h-[340px] flex items-center justify-center p-6">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. THEATRICAL SCRIPT PROJECT                                        -->
+    <!-- =================================================================== -->
+    <section id="section-theatrical" class="section-view space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b hairline pb-5">
+        <div>
+          <div class="text-[11px] font-script tracking-[0.22em] uppercase text-amberprod">Section 04</div>
+          <h2 class="text-2xl sm:text-3xl font-semibold text-white mt-1">Theatrical Script Project</h2>
+        </div>
+      </div>
+
+      <!-- Sub-Navigation Bar: Book Script + 5 Required Production Documents -->
+      <div class="flex flex-wrap gap-2">
+        <button data-theatrical-tab="book" onclick="switchTheatricalTab('book')" class="theatrical-tab-btn px-3.5 py-2 rounded-md text-xs font-semibold tracking-wider uppercase bg-amberprod text-obsidian transition">
+          Script in Book Form
+        </button>
+        <button data-theatrical-tab="dood" onclick="switchTheatricalTab('dood')" class="theatrical-tab-btn px-3.5 py-2 rounded-md text-xs font-medium tracking-wider uppercase bg-charcoal border hairline text-zinc-300 hover:text-white transition">
+          1. Actors DOOD
+        </button>
+        <button data-theatrical-tab="cast" onclick="switchTheatricalTab('cast')" class="theatrical-tab-btn px-3.5 py-2 rounded-md text-xs font-medium tracking-wider uppercase bg-charcoal border hairline text-zinc-300 hover:text-white transition">
+          2. Cast List
+        </button>
+        <button data-theatrical-tab="locations" onclick="switchTheatricalTab('locations')" class="theatrical-tab-btn px-3.5 py-2 rounded-md text-xs font-medium tracking-wider uppercase bg-charcoal border hairline text-zinc-300 hover:text-white transition">
+          3. Location List
+        </button>
+        <button data-theatrical-tab="schedule" onclick="switchTheatricalTab('schedule')" class="theatrical-tab-btn px-3.5 py-2 rounded-md text-xs font-medium tracking-wider uppercase bg-charcoal border hairline text-zinc-300 hover:text-white transition">
+          4. Shooting Schedule / Oneliner
+        </button>
+        <button data-theatrical-tab="stripboard" onclick="switchTheatricalTab('stripboard')" class="theatrical-tab-btn px-3.5 py-2 rounded-md text-xs font-medium tracking-wider uppercase bg-charcoal border hairline text-zinc-300 hover:text-white transition">
+          5. Stripboard
+        </button>
+      </div>
+
+      <!-- SUB-VIEW 0: INTERACTIVE BOOK-FORM COLOR-CODED SCRIPT VIEWER -->
+      <div id="theatrical-view-book" class="theatrical-subview space-y-5">
+        <!-- Book Controls Toolbar -->
+        <div class="bg-charcoal border hairline rounded-lg p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <button onclick="prevSpread()" id="btn-prev-spread" class="px-3.5 py-2 rounded bg-obsidian border hairline text-xs font-medium text-zinc-200 hover:border-amberprod disabled:opacity-40 transition">
+              &larr; Previous Page
+            </button>
+            <button onclick="nextSpread()" id="btn-next-spread" class="px-3.5 py-2 rounded bg-amberprod text-obsidian text-xs font-semibold hover:bg-amberprod/90 disabled:opacity-40 transition">
+              Next Page &rarr;
+            </button>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <label for="spread-selector" class="text-[11px] font-script uppercase tracking-wider text-zinc-400">Jump to Spread:</label>
+            <select id="spread-selector" onchange="goToSpread(parseInt(this.value, 10))" class="bg-obsidian border hairline rounded px-3 py-1.5 text-xs text-white focus:outline-none focus:border-amberprod">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span class="hidden xl:inline text-[11px] text-zinc-500 font-script">Use &larr; / &rarr; keys</span>
+            <button onclick="toggleBookZoom()" id="btn-book-zoom" class="px-3.5 py-2 rounded bg-white/5 border hairline text-xs font-medium text-zinc-200 hover:bg-white/10 transition">
+              Full-Screen / Zoom
+            </button>
+          </div>
+        </div>
+
+        <!-- Book Spread Stage -->
+        <div id="book-stage" class="rounded-xl bg-charcoal/60 border hairline p-4 sm:p-8 transition-all">
+          <div id="book-spread-container" class="mx-auto max-w-5xl">
+            <!-- Rendered dynamically by renderBookSpread() -->
+          </div>
+          <div id="book-spread-caption" class="text-center text-xs font-script text-zinc-400 mt-5">
+            <!-- Spread description -->
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 1: ACTORS DAY OUT OF DAYS (DOOD) -->
+      <div id="theatrical-view-dood" class="theatrical-subview hidden space-y-6">
+        <div class="bg-paper text-zinc-900 rounded-lg shadow-xl p-6 sm:p-8 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b-2 border-zinc-900 pb-3">
+            <div>
+              <h3 class="text-base font-bold uppercase tracking-wider">Actors Day Out of Days (DOOD)</h3>
+              <p class="text-xs text-zinc-500">Legend: SW = Start/Work, W = Work, H = Hold, WF = Work/Finish, SWF = Start/Work/Finish</p>
+            </div>
+            <span class="text-xs font-script text-zinc-600 mt-1 sm:mt-0">Placeholder Preview</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse font-script">
+              <thead>
+                <tr class="bg-zinc-200 text-zinc-800 border-b border-zinc-400">
+                  <th class="p-2 text-left">ID</th>
+                  <th class="p-2 text-left">Character</th>
+                  <th class="p-2 text-center">Day 1</th>
+                  <th class="p-2 text-center">Day 2</th>
+                  <th class="p-2 text-center">Day 3</th>
+                  <th class="p-2 text-center">Day 4</th>
+                  <th class="p-2 text-center">Total Work</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-200">
+                <tr><td class="p-2">1</td><td class="p-2 font-bold">ELENA VANCE</td><td class="p-2 text-center">SW</td><td class="p-2 text-center">W</td><td class="p-2 text-center">W</td><td class="p-2 text-center">WF</td><td class="p-2 text-center font-bold">4</td></tr>
+                <tr><td class="p-2">2</td><td class="p-2 font-bold">MARCUS COLE</td><td class="p-2 text-center">SW</td><td class="p-2 text-center">H</td><td class="p-2 text-center">WF</td><td class="p-2 text-center">—</td><td class="p-2 text-center font-bold">2</td></tr>
+                <tr><td class="p-2">3</td><td class="p-2 font-bold">DETECTIVE RUIZ</td><td class="p-2 text-center">—</td><td class="p-2 text-center">SWF</td><td class="p-2 text-center">—</td><td class="p-2 text-center">—</td><td class="p-2 text-center font-bold">1</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div id="embed-slot-dood" class="bg-charcoal border hairline rounded-lg p-6"></div>
+      </div>
+
+      <!-- SUB-VIEW 2: CAST LIST -->
+      <div id="theatrical-view-cast" class="theatrical-subview hidden space-y-6">
+        <div class="bg-paper text-zinc-900 rounded-lg shadow-xl p-6 sm:p-8 space-y-4">
+          <div class="flex items-center justify-between border-b-2 border-zinc-900 pb-3">
+            <h3 class="text-base font-bold uppercase tracking-wider">Cast List</h3>
+            <span class="text-xs font-script text-zinc-600">Placeholder Preview</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="bg-zinc-200 text-zinc-800 border-b border-zinc-400 uppercase font-script">
+                  <th class="p-2.5 text-left">Cast #</th>
+                  <th class="p-2.5 text-left">Character</th>
+                  <th class="p-2.5 text-left">Actor / Status</th>
+                  <th class="p-2.5 text-left">Scenes</th>
+                  <th class="p-2.5 text-left">Notes</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-200">
+                <tr><td class="p-2.5 font-script">1</td><td class="p-2.5 font-semibold">ELENA VANCE</td><td class="p-2.5">TBD / Lead</td><td class="p-2.5 font-script">1, 2, 4, 5, 7</td><td class="p-2.5 text-zinc-600">Wardrobe fitting required</td></tr>
+                <tr><td class="p-2.5 font-script">2</td><td class="p-2.5 font-semibold">MARCUS COLE</td><td class="p-2.5">TBD / Supporting</td><td class="p-2.5 font-script">2, 4, 6</td><td class="p-2.5 text-zinc-600">Drives picture car in Sc. 4</td></tr>
+                <tr><td class="p-2.5 font-script">3</td><td class="p-2.5 font-semibold">DETECTIVE RUIZ</td><td class="p-2.5">TBD / Day Player</td><td class="p-2.5 font-script">3, 5</td><td class="p-2.5 text-zinc-600">Police badge &amp; holster prop</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div id="embed-slot-cast" class="bg-charcoal border hairline rounded-lg p-6"></div>
+      </div>
+
+      <!-- SUB-VIEW 3: LOCATION LIST -->
+      <div id="theatrical-view-locations" class="theatrical-subview hidden space-y-6">
+        <div class="bg-paper text-zinc-900 rounded-lg shadow-xl p-6 sm:p-8 space-y-4">
+          <div class="flex items-center justify-between border-b-2 border-zinc-900 pb-3">
+            <h3 class="text-base font-bold uppercase tracking-wider">Location List</h3>
+            <span class="text-xs font-script text-zinc-600">Placeholder Preview</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="bg-zinc-200 text-zinc-800 border-b border-zinc-400 uppercase font-script">
+                  <th class="p-2.5 text-left">Loc #</th>
+                  <th class="p-2.5 text-left">Script Location</th>
+                  <th class="p-2.5 text-left">Address / Area</th>
+                  <th class="p-2.5 text-left">Scenes</th>
+                  <th class="p-2.5 text-left">Permit / Contact Notes</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-200">
+                <tr><td class="p-2.5 font-script">L-01</td><td class="p-2.5 font-semibold">ELENA'S APARTMENT</td><td class="p-2.5">Montrose District, Houston, TX</td><td class="p-2.5 font-script">1, 2</td><td class="p-2.5 text-zinc-600">Location agreement signed</td></tr>
+                <tr><td class="p-2.5 font-script">L-02</td><td class="p-2.5 font-semibold">DOWNTOWN ALLEYWAY</td><td class="p-2.5">Main St. Corridor, Houston, TX</td><td class="p-2.5 font-script">3, 4</td><td class="p-2.5 text-zinc-600">City film permit &amp; HPD lockup</td></tr>
+                <tr><td class="p-2.5 font-script">L-03</td><td class="p-2.5 font-semibold">WAREHOUSE ROOFTOP</td><td class="p-2.5">East End, Houston, TX</td><td class="p-2.5 font-script">5, 6, 7</td><td class="p-2.5 text-zinc-600">Night generator &amp; safety rail</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div id="embed-slot-locations" class="bg-charcoal border hairline rounded-lg p-6"></div>
+      </div>
+
+      <!-- SUB-VIEW 4: SHOOTING SCHEDULE / ONELINER -->
+      <div id="theatrical-view-schedule" class="theatrical-subview hidden space-y-6">
+        <div class="bg-paper text-zinc-900 rounded-lg shadow-xl p-6 sm:p-8 space-y-4">
+          <div class="flex items-center justify-between border-b-2 border-zinc-900 pb-3">
+            <h3 class="text-base font-bold uppercase tracking-wider">Shooting Schedule / Oneliner</h3>
+            <span class="text-xs font-script text-zinc-600">Placeholder Preview</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse font-script">
+              <thead>
+                <tr class="bg-zinc-200 text-zinc-800 border-b border-zinc-400 uppercase">
+                  <th class="p-2 text-left">Sc #</th>
+                  <th class="p-2 text-left">I/E</th>
+                  <th class="p-2 text-left">Set / Description</th>
+                  <th class="p-2 text-left">D/N</th>
+                  <th class="p-2 text-center">Pages</th>
+                  <th class="p-2 text-center">Cast IDs</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-200">
+                <tr class="bg-zinc-900 text-white"><td colspan="6" class="p-2 font-bold">SHOOT DAY 1 — ELENA'S APARTMENT (3 4/8 Pages)</td></tr>
+                <tr><td class="p-2">1</td><td class="p-2">INT</td><td class="p-2">ELENA'S APARTMENT — Elena discovers the missing ledger.</td><td class="p-2">DAY</td><td class="p-2 text-center">1 4/8</td><td class="p-2 text-center">1</td></tr>
+                <tr><td class="p-2">2</td><td class="p-2">INT</td><td class="p-2">ELENA'S APARTMENT — Marcus arrives with an urgent warning.</td><td class="p-2">DAY</td><td class="p-2 text-center">2 0/8</td><td class="p-2 text-center">1, 2</td></tr>
+                <tr class="bg-zinc-900 text-white"><td colspan="6" class="p-2 font-bold">SHOOT DAY 2 — DOWNTOWN ALLEYWAY (2 6/8 Pages)</td></tr>
+                <tr><td class="p-2">3</td><td class="p-2">EXT</td><td class="p-2">DOWNTOWN ALLEYWAY — Detective Ruiz inspects the scene.</td><td class="p-2">NIGHT</td><td class="p-2 text-center">1 2/8</td><td class="p-2 text-center">3</td></tr>
+                <tr><td class="p-2">4</td><td class="p-2">EXT</td><td class="p-2">DOWNTOWN ALLEYWAY — Elena &amp; Marcus evade surveillance.</td><td class="p-2">NIGHT</td><td class="p-2 text-center">1 4/8</td><td class="p-2 text-center">1, 2</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div id="embed-slot-schedule" class="bg-charcoal border hairline rounded-lg p-6"></div>
+      </div>
+
+      <!-- SUB-VIEW 5: STRIPBOARD (COLOR-CODED) -->
+      <div id="theatrical-view-stripboard" class="theatrical-subview hidden space-y-6">
+        <div class="bg-charcoal border hairline rounded-lg p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold text-white uppercase tracking-wider">Color-Coded Production Stripboard</h3>
+            <div class="flex flex-wrap gap-2 text-[11px] font-script">
+              <span class="px-2 py-0.5 rounded bg-yellow-300 text-zinc-950 font-bold">DAY EXT</span>
+              <span class="px-2 py-0.5 rounded bg-white text-zinc-950 font-bold">DAY INT</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500 text-zinc-950 font-bold">NIGHT EXT</span>
+              <span class="px-2 py-0.5 rounded bg-blue-500 text-white font-bold">NIGHT INT</span>
+              <span class="px-2 py-0.5 rounded bg-black text-amberprod border border-zinc-700 font-bold">DAY BREAK</span>
+            </div>
+          </div>
+
+          <!-- Visual Stripboard Strips -->
+          <div class="space-y-1.5 font-script text-xs">
+            <div class="grid grid-cols-12 gap-2 px-3 py-2 rounded bg-white text-zinc-950 font-medium items-center">
+              <div class="col-span-1 font-bold">SC 1</div>
+              <div class="col-span-2">INT / DAY</div>
+              <div class="col-span-5">ELENA'S APARTMENT — Morning discovery</div>
+              <div class="col-span-2 text-center">1 4/8 pgs</div>
+              <div class="col-span-2 text-right">Cast: 1</div>
+            </div>
+            <div class="grid grid-cols-12 gap-2 px-3 py-2 rounded bg-yellow-300 text-zinc-950 font-medium items-center">
+              <div class="col-span-1 font-bold">SC 1A</div>
+              <div class="col-span-2">EXT / DAY</div>
+              <div class="col-span-5">APARTMENT COURTYARD — Marcus parks sedan</div>
+              <div class="col-span-2 text-center">0 6/8 pgs</div>
+              <div class="col-span-2 text-right">Cast: 2</div>
+            </div>
+            <div class="px-3 py-1.5 rounded bg-black text-amberprod border border-zinc-800 font-bold tracking-wider uppercase flex justify-between">
+              <span>END OF SHOOT DAY 1</span>
+              <span>TOTAL: 2 2/8 PAGES</span>
+            </div>
+            <div class="grid grid-cols-12 gap-2 px-3 py-2 rounded bg-emerald-500 text-zinc-950 font-medium items-center">
+              <div class="col-span-1 font-bold">SC 3</div>
+              <div class="col-span-2">EXT / NIGHT</div>
+              <div class="col-span-5">DOWNTOWN ALLEYWAY — Rain-slicked confrontation</div>
+              <div class="col-span-2 text-center">1 2/8 pgs</div>
+              <div class="col-span-2 text-right">Cast: 1, 3</div>
+            </div>
+            <div class="grid grid-cols-12 gap-2 px-3 py-2 rounded bg-blue-600 text-white font-medium items-center">
+              <div class="col-span-1 font-bold">SC 4</div>
+              <div class="col-span-2">INT / NIGHT</div>
+              <div class="col-span-5">PRECINCT INTERROGATION ROOM — Final reveal</div>
+              <div class="col-span-2 text-center">2 0/8 pgs</div>
+              <div class="col-span-2 text-right">Cast: 1, 2, 3</div>
+            </div>
+            <div class="px-3 py-1.5 rounded bg-black text-amberprod border border-zinc-800 font-bold tracking-wider uppercase flex justify-between">
+              <span>END OF SHOOT DAY 2</span>
+              <span>TOTAL: 3 2/8 PAGES</span>
+            </div>
+          </div>
+        </div>
+        <div id="embed-slot-stripboard" class="bg-charcoal border hairline rounded-lg p-6"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. EXTRA CREDIT: TYPED CALL SHEET                                   -->
+    <!-- =================================================================== -->
+    <section id="section-callsheet" class="section-view space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b hairline pb-5">
+        <div>
+          <div class="text-[11px] font-script tracking-[0.22em] uppercase text-amberprod">Extra Credit (10 Points)</div>
+          <h2 class="text-2xl sm:text-3xl font-semibold text-white mt-1">Typed Production Call Sheet</h2>
+        </div>
+        <button onclick="window.print()" class="px-4 py-2 rounded-md bg-white/5 border hairline text-xs font-medium text-zinc-200 hover:bg-white/10 transition no-print">
+          Print Call Sheet
+        </button>
+      </div>
+
+      <!-- Structured Typed Call Sheet Preview -->
+      <div class="bg-paper text-zinc-900 rounded-lg shadow-2xl p-6 sm:p-10 font-script text-xs print-surface space-y-6">
+        <!-- Header Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 border-2 border-zinc-900 p-4">
+          <div class="space-y-1">
+            <div class="text-[10px] uppercase text-zinc-500">Production Title</div>
+            <div class="text-base font-bold uppercase">THE LAST LEDGER (Placeholder)</div>
+            <div>Producer / UPM: Luke Mejia</div>
+            <div>Director: TBD</div>
+          </div>
+          <div class="text-center border-y md:border-y-0 md:border-x border-zinc-300 py-2 md:py-0 flex flex-col justify-center">
+            <div class="text-[10px] uppercase text-zinc-500">General Crew Call</div>
+            <div class="text-2xl font-bold text-zinc-950">07:00 AM</div>
+            <div class="text-[11px] font-bold">SHOOT DAY 1 OF 4</div>
+          </div>
+          <div class="space-y-1 md:text-right">
+            <div class="text-[10px] uppercase text-zinc-500">Weather &amp; Emergency</div>
+            <div>Weather: 74°F / Partly Cloudy</div>
+            <div>Sunrise: 06:48 AM | Sunset: 07:32 PM</div>
+            <div class="font-bold text-red-800">Nearest Hospital: Houston Methodist (6565 Fannin St)</div>
+          </div>
+        </div>
+
+        <!-- Location & Parking -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-paperdark p-4 rounded border border-zinc-300">
+          <div>
+            <div class="font-bold uppercase mb-1">Set Location</div>
+            <div>Montrose Residence — 1420 Westheimer Rd, Houston, TX 77006</div>
+          </div>
+          <div>
+            <div class="font-bold uppercase mb-1">Crew Parking &amp; Basecamp</div>
+            <div>Lot B (Corner of Waugh &amp; Westheimer) — Shuttle every 15 mins</div>
+          </div>
+        </div>
+
+        <!-- Scene Schedule -->
+        <div>
+          <div class="font-bold uppercase bg-zinc-900 text-white px-3 py-1.5">Shooting Schedule</div>
+          <div class="overflow-x-auto border border-zinc-300">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-zinc-200 border-b border-zinc-300">
+                  <th class="p-2">Sc #</th>
+                  <th class="p-2">I/E &amp; Set</th>
+                  <th class="p-2">D/N</th>
+                  <th class="p-2">Pages</th>
+                  <th class="p-2">Cast</th>
+                  <th class="p-2">Notes</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-200">
+                <tr><td class="p-2">1</td><td class="p-2">INT. ELENA'S APARTMENT</td><td class="p-2">DAY</td><td class="p-2">1 4/8</td><td class="p-2">1</td><td class="p-2">Ledger prop, practical desk lamp</td></tr>
+                <tr><td class="p-2">1A</td><td class="p-2">EXT. APARTMENT COURTYARD</td><td class="p-2">DAY</td><td class="p-2">0 6/8</td><td class="p-2">2</td><td class="p-2">Picture car (Black Sedan)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Cast Call Times -->
+        <div>
+          <div class="font-bold uppercase bg-zinc-900 text-white px-3 py-1.5">Cast Call Times</div>
+          <div class="overflow-x-auto border border-zinc-300">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-zinc-200 border-b border-zinc-300">
+                  <th class="p-2">ID</th>
+                  <th class="p-2">Character</th>
+                  <th class="p-2">Pickup / Arrival</th>
+                  <th class="p-2">HMU / Wardrobe</th>
+                  <th class="p-2">On Set</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-200">
+                <tr><td class="p-2">1</td><td class="p-2 font-bold">ELENA VANCE</td><td class="p-2">07:15 AM</td><td class="p-2">07:30 AM</td><td class="p-2 font-bold">08:15 AM</td></tr>
+                <tr><td class="p-2">2</td><td class="p-2 font-bold">MARCUS COLE</td><td class="p-2">09:30 AM</td><td class="p-2">09:45 AM</td><td class="p-2 font-bold">10:30 AM</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Embedded Call Sheet Document Slot -->
+      <div id="embed-slot-callsheet" class="bg-charcoal border hairline rounded-lg p-6 no-print"></div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="border-t hairline bg-charcoal/50 py-6 mt-12 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <div>&copy; <span id="footer-year"></span> Luke Mejia &mdash; Film, Television &amp; Media Production Portfolio (Houston, TX).</div>
+      <button onclick="openSetupModal()" class="text-amberprod/90 hover:text-amberprod underline underline-offset-4 transition">
+        Placeholder Mode: How to Swap in Your Files
+      </button>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: PLACEHOLDER MODE INSTRUCTIONS (NO ALERT/CONFIRM USED)          -->
+  <!-- ===================================================================== -->
+  <div id="setup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-charcoal border hairline rounded-lg max-w-xl w-full p-6 sm:p-8 space-y-5 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div class="text-[11px] font-script tracking-[0.2em] uppercase text-amberprod">Portfolio Configuration</div>
+          <h3 class="text-lg font-semibold text-white mt-1">How to Swap in Your Real Files</h3>
+        </div>
+        <button onclick="closeSetupModal()" class="text-zinc-400 hover:text-white text-lg leading-none px-2 py-1">&times;</button>
+      </div>
+      <div class="text-xs text-zinc-300 space-y-3 leading-relaxed">
+        <p>This site is powered by a single <code class="font-script text-amberprod">PORTFOLIO_DATA</code> object at the top of the <code class="font-script text-zinc-100">&lt;script&gt;</code> tag in this HTML file.</p>
+        <ol class="list-decimal pl-5 space-y-2 text-zinc-400">
+          <li>Create an <code class="font-script text-zinc-200">assets/</code> folder next to <code class="font-script text-zinc-200">index.html</code> and place your exported PDFs and JPG/PNG scans inside it.</li>
+          <li>Update any <code class="font-script text-amberprod">fileUrl</code> or <code class="font-script text-amberprod">imageUrl</code> field in <code class="font-script text-zinc-200">PORTFOLIO_DATA</code> (for example, <code class="font-script text-zinc-200">'assets/aicp-page-1.jpg'</code> or <code class="font-script text-zinc-200">'assets/resume.pdf'</code>).</li>
+          <li>For the <strong>Theatrical Book-Form Script</strong>, add as many spreads as you need to <code class="font-script text-amberprod">PORTFOLIO_DATA.theatrical.bookSpreads</code>. Each spread automatically pairs your left-hand notes with your right-hand color-coded script page.</li>
+        </ol>
+      </div>
+      <div class="flex justify-end pt-2">
+        <button onclick="closeSetupModal()" class="px-4 py-2 rounded bg-amberprod text-obsidian text-xs font-semibold uppercase tracking-wider hover:bg-amberprod/90 transition">
+          Got It
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INLINE NOTIFICATION TOAST (REPLACES ALERT)                            -->
+  <!-- ===================================================================== -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-charcoal border border-amberprod/50 text-zinc-100 px-4 py-3 rounded-lg shadow-2xl text-xs">
+    <div id="toast-message"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION DATA & LOGIC                                              -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * PORTFOLIO_DATA — EDIT THIS SECTION TO SWAP IN YOUR REAL CONTENT & FILES
+     * =========================================================================
+     * Leave any `fileUrl` or `imageUrl` as an empty string ("") to display the
+     * built-in editorial placeholder. Once you add a path (e.g., "assets/resume.pdf"
+     * or "assets/script-p1.jpg"), the site will automatically render your file.
+     */
+    const PORTFOLIO_DATA = {
+      profile: {
+        name: "Luke Mejia",
+        location: "Houston, TX",
+        email: "luke.mejia@example.com",
+        phone: "(713) 555-0199",
+        heroImage: "", // e.g. "assets/luke-portrait.jpg"
+        bio: "Media production student and aspiring line producer based in Houston, Texas. Focused on translating creative scripts into executable production plans through meticulous script breakdowns, AICP commercial budgeting, scheduling, and on-set logistics."
+      },
+
+      resume: {
+        pdfUrl: "", // e.g. "assets/Luke-Mejia-Resume.pdf"
+        experience: [
+          {
+            role: "Line Producer / Unit Production Manager (Student Production)",
+            project: "The Last Ledger — Theatrical Short",
+            dates: "Fall 2026",
+            bullets: [
+              "Executed full color-coded script breakdown, stripboard, shooting schedule, and Actors Day Out of Days (DOOD).",
+              "Coordinated location agreements, cast call times, and typed daily production call sheets."
+            ]
+          },
+          {
+            role: "Commercial Producer (Coursework Packet)",
+            project: "National 30-Second Television Commercial",
+            dates: "Fall 2026",
+            bullets: [
+              "Built a complete AICP 2023 Bid Form covering Pre-Production, Shooting Crew, 1.25% Insurance, and 20% Production Company Fee.",
+              "Prepared color-coded commercial script and itemized production breakdown sheets."
+            ]
+          }
+        ],
+        education: [
+          {
+            degree: "B.A. in Media Production / Film & Television (Placeholder)",
+            school: "University Name — Houston, TX",
+            dates: "Expected Graduation: May 2027",
+            details: "Relevant Coursework: Media Producing, Script Breakdown & Scheduling, Commercial Budgeting (AICP), Production Management."
+          }
+        ],
+        skills: [
+          { category: "Production Management", items: "Script Breakdown, Stripboards, Shooting Schedules, DOOD, Call Sheets" },
+          { category: "Budgeting & Finance", items: "AICP 2023 Bid Forms, Insurance Calculations, Production Company Markups" },
+          { category: "Video & Post", items: "Multi-Cam Production, Premiere Pro, DaVinci Resolve, Production Audio" }
+        ],
+        honors: [
+          "Dean's List — Media & Communication Studies (Placeholder)",
+          "Student Film Association — Production Coordinator (Placeholder)"
+        ]
+      },
+
+      commercial: {
+        scriptFileUrl: "",    // e.g. "assets/tv-commercial-script.pdf" or ".jpg"
+        breakdownFileUrl: ""  // e.g. "assets/tv-commercial-breakdown.pdf" or ".jpg"
+      },
+
+      budget: {
+        banner: {
+          productionCompany: "Mejia Media Productions",
+          client: "Apex Roasters Coffee (Placeholder)",
+          agency: "Gulf Coast Creative",
+          spotTitle: "Morning Ritual (:30)",
+          prepDays: "2 Prep Days",
+          shootDays: "1 Shoot Day"
+        },
+        // Editable placeholder figures for Sections A–K
+        sectionsAK: [
+          { code: "Sec. A–B", label: "Pre-Production & Shooting Crew (Labor)", amount: 18500 },
+          { code: "Sec. C", label: "Location & Travel Expenses", amount: 4200 },
+          { code: "Sec. D", label: "Props, Wardrobe & Animals", amount: 2600 },
+          { code: "Sec. E", label: "Studio & Set Construction", amount: 3500 },
+          { code: "Sec. F", label: "Equipment Costs (Camera, Lighting, Grip)", amount: 6400 },
+          { code: "Sec. G–H", label: "Film/Media, Lab & Miscellaneous", amount: 1800 },
+          { code: "Sec. I–K", label: "Director / Creative Fees & Talent (Applicable)", amount: 5000 }
+        ],
+        // Add your exported AICP 2023 PDF or JPG pages here
+        packetPages: [
+          { label: "Page 1: Bid Summary & Banner", fileUrl: "" },
+          { label: "Page 2: Pre-Production (Sec. A–B)", fileUrl: "" },
+          { label: "Page 3: Shooting Crew & Equipment", fileUrl: "" },
+          { label: "Page 4: Insurance & 20% Fee", fileUrl: "" }
+        ]
+      },
+
+      theatrical: {
+        // STRICT PROFESSOR RUBRIC ORDER:
+        // Spread 0: Cover (Title Page on Right)
+        // Spread 1: Left = Notes from Page 1 (back of Title Page) | Right = Color-Coded Page 1
+        // Spread 2: Left = Notes from Page 2 (back of Page 1)     | Right = Color-Coded Page 2
+        // Spread 3: Left = Notes from Page 3 (back of Page 2)     | Right = Color-Coded Page 3
+        // Add as many spreads as needed below!
+        bookSpreads: [
+          {
+            isCover: true,
+            label: "Cover — Title Page",
+            rightTitle: "TITLE PAGE",
+            rightImageUrl: "", // e.g. "assets/script-title-page.jpg"
+            rightHtml: `
+              <div class="h-full flex flex-col justify-between py-12 text-center font-script text-zinc-900">
+                <div class="text-[11px] tracking-[0.25em] uppercase text-zinc-500">Theatrical Script Project</div>
+                <div class="space-y-4">
+                  <h4 class="text-2xl sm:text-3xl font-bold uppercase tracking-widest">THE LAST LEDGER</h4>
+                  <p class="text-xs uppercase tracking-widest text-zinc-600">Written by<br/>Placeholder Screenwriter</p>
+                  <p class="text-xs text-zinc-500 pt-4">Color-Coded Production Breakdown &amp; Producer's Notes<br/>Prepared by Luke Mejia</p>
+                </div>
+                <div class="text-[11px] text-zinc-500">Draft Date: Fall 2026 &bull; Houston, TX</div>
+              </div>
+            `
+          },
+          {
+            isCover: false,
+            label: "Spread 1 — Notes (P.1) | Script Page 1",
+            leftTitle: "NOTES FROM PAGE 1 OF SCRIPT (Back of Title Page)",
+            leftImageUrl: "", // e.g. "assets/notes-page-1.jpg"
+            leftHtml: `
+              <div class="space-y-4 font-script text-xs text-zinc-800">
+                <div class="border-b border-zinc-400 pb-1 font-bold uppercase">Producer &amp; Breakdown Notes — Page 1</div>
+                <ul class="list-disc pl-4 space-y-2.5 leading-relaxed">
+                  <li><strong>Cast:</strong> Elena Vance (Lead) — needs business-casual wardrobe and distressed leather satchel.</li>
+                  <li><strong>Props:</strong> Handwritten black ledger, brass key, ceramic coffee mug.</li>
+                  <li><strong>Set Dressing:</strong> Cluttered oak desk, practical banker's lamp, venetian blinds for morning light shafts.</li>
+                  <li><strong>Lighting/Camera:</strong> Int. Day — schedule with Sc. 2 to minimize company moves.</li>
+                </ul>
+              </div>
+            `,
+            rightTitle: "COLOR-CODED PAGE 1 OF SCRIPT",
+            rightImageUrl: "", // e.g. "assets/script-page-1.jpg"
+            rightHtml: `
+              <div class="space-y-3 font-script text-xs text-zinc-900 leading-relaxed">
+                <div class="text-right text-[11px] text-zinc-500">1.</div>
+                <div class="font-bold uppercase">INT. ELENA'S APARTMENT - DAY</div>
+                <p>Morning light cuts through <span class="hl-set">venetian blinds</span> onto a cluttered <span class="hl-set">oak desk</span>.</p>
+                <p><span class="hl-cast">ELENA VANCE</span> (30s), wearing a <span class="hl-wardrobe">charcoal blazer</span>, frantically flips through a <span class="hl-props">black leather ledger</span>. Beside her sits a half-empty <span class="hl-props">coffee mug</span>.</p>
+                <div class="pl-12 sm:pl-20 font-bold">ELENA</div>
+                <div class="pl-6 sm:pl-12 pr-4">The third quarter entries are gone. Someone tore them out before the audit.</div>
+                <p>Outside, the low rumble of a <span class="hl-vehicles">black sedan</span> pulls into the courtyard.</p>
+              </div>
+            `
+          },
+          {
+            isCover: false,
+            label: "Spread 2 — Notes (P.2) | Script Page 2",
+            leftTitle: "NOTES FROM PAGE 2 OF SCRIPT (Back of Page 1)",
+            leftImageUrl: "",
+            leftHtml: `
+              <div class="space-y-4 font-script text-xs text-zinc-800">
+                <div class="border-b border-zinc-400 pb-1 font-bold uppercase">Producer &amp; Breakdown Notes — Page 2</div>
+                <ul class="list-disc pl-4 space-y-2.5 leading-relaxed">
+                  <li><strong>Cast:</strong> Introduce Marcus Cole (Supporting).</li>
+                  <li><strong>Extras:</strong> 3–4 pedestrians in background of courtyard window view.</li>
+                  <li><strong>Props:</strong> Burned-edge manila envelope, burner cell phone.</li>
+                  <li><strong>Sound:</strong> Heavy knock on apartment door; muffled street traffic.</li>
+                </ul>
+              </div>
+            `,
+            rightTitle: "COLOR-CODED PAGE 2 OF SCRIPT",
+            rightImageUrl: "",
+            rightHtml: `
+              <div class="space-y-3 font-script text-xs text-zinc-900 leading-relaxed">
+                <div class="text-right text-[11px] text-zinc-500">2.</div>
+                <p>Elena crosses to the window. Below, <span class="hl-extras">PASSERSBY</span> hurry past the gate as <span class="hl-cast">MARCUS COLE</span> (35) steps out of the car in a <span class="hl-wardrobe">navy trench coat</span>.</p>
+                <p>A sharp knock rattles the door. Elena hides the <span class="hl-props">ledger</span> and opens it. Marcus holds up a <span class="hl-props">manila envelope</span>.</p>
+                <div class="pl-12 sm:pl-20 font-bold">MARCUS</div>
+                <div class="pl-6 sm:pl-12 pr-4">We have twenty minutes before Ruiz locks down the building.</div>
+              </div>
+            `
+          },
+          {
+            isCover: false,
+            label: "Spread 3 — Notes (P.3) | Script Page 3",
+            leftTitle: "NOTES FROM PAGE 3 OF SCRIPT (Back of Page 2)",
+            leftImageUrl: "",
+            leftHtml: `
+              <div class="space-y-4 font-script text-xs text-zinc-800">
+                <div class="border-b border-zinc-400 pb-1 font-bold uppercase">Producer &amp; Breakdown Notes — Page 3</div>
+                <ul class="list-disc pl-4 space-y-2.5 leading-relaxed">
+                  <li><strong>Location:</strong> Ext. Downtown Alleyway — Night shoot; requires city permit and wet-down.</li>
+                  <li><strong>SFX:</strong> Rain tower / wet-down pavement effect (Blue).</li>
+                  <li><strong>Cast:</strong> Detective Ruiz (Day Player) — needs police badge &amp; flashlight.</li>
+                </ul>
+              </div>
+            `,
+            rightTitle: "COLOR-CODED PAGE 3 OF SCRIPT",
+            rightImageUrl: "",
+            rightHtml: `
+              <div class="space-y-3 font-script text-xs text-zinc-900 leading-relaxed">
+                <div class="text-right text-[11px] text-zinc-500">3.</div>
+                <div class="font-bold uppercase">EXT. DOWNTOWN ALLEYWAY - NIGHT</div>
+                <p><span class="hl-sfx">STEADY RAIN</span> slicks the asphalt. Steam rises from a <span class="hl-sfx">storm grate</span>.</p>
+                <p><span class="hl-cast">DETECTIVE RUIZ</span> (40s) sweeps a <span class="hl-props">heavy flashlight</span> across the brick wall, illuminating a discarded <span class="hl-props">brass key</span> near the dumpster.</p>
+              </div>
+            `
+          },
+          {
+            isCover: false,
+            label: "Spread 4 — Notes (P.4) | Script Page 4",
+            leftTitle: "NOTES FROM PAGE 4 OF SCRIPT (Back of Page 3)",
+            leftImageUrl: "",
+            leftHtml: `
+              <div class="space-y-4 font-script text-xs text-zinc-800">
+                <div class="border-b border-zinc-400 pb-1 font-bold uppercase">Producer &amp; Breakdown Notes — Page 4</div>
+                <p class="text-zinc-600">Sample 4th spread. Duplicate this object in <code class="text-zinc-900">PORTFOLIO_DATA.theatrical.bookSpreads</code> to add pages 5, 6, 7, etc.</p>
+              </div>
+            `,
+            rightTitle: "COLOR-CODED PAGE 4 OF SCRIPT",
+            rightImageUrl: "",
+            rightHtml: `
+              <div class="space-y-3 font-script text-xs text-zinc-900 leading-relaxed">
+                <div class="text-right text-[11px] text-zinc-500">4.</div>
+                <div class="font-bold uppercase">INT. PRECINCT INTERROGATION ROOM - NIGHT</div>
+                <p>A single overhead bulb hums. <span class="hl-cast">ELENA</span> and <span class="hl-cast">MARCUS</span> sit across from <span class="hl-cast">DETECTIVE RUIZ</span>.</p>
+              </div>
+            `
+          }
+        ],
+        // Optional PDF/JPG embeds for the 5 Theatrical Production Documents
+        documents: {
+          dood: "",
+          cast: "",
+          locations: "",
+          schedule: "",
+          stripboard: ""
+        }
+      },
+
+      callsheet: {
+        fileUrl: "" // e.g. "assets/typed-call-sheet-day1.pdf"
+      }
+    };
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let currentSection = 'home';
+    let currentSpreadIndex = 0;
+    let currentAicpPage = 0;
+    let isBookZoomed = false;
+    let isAicpSummaryVisible = true;
+
+    // =========================================================================
+    // NAVIGATION & UI HELPERS
+    // =========================================================================
+    function navigateTo(sectionId) {
+      currentSection = sectionId;
+      document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById('section-' + sectionId);
+      if (target) target.classList.add('active');
+
+      // Highlight active nav button
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === sectionId) {
+          btn.classList.add('bg-white/10', 'text-amberprod');
+        } else {
+          btn.classList.remove('bg-white/10', 'text-amberprod');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobile-menu');
+      if (typeof forceState === 'boolean') {
+        menu.classList.toggle('hidden', !forceState);
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    function openSetupModal() {
+      const modal = document.getElementById('setup-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSetupModal() {
+      const modal = document.getElementById('setup-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => banner.classList.add('hidden'), 3600);
+    }
+
+    function handlePlaceholderDownload(event, configKey, label) {
+      const url = PORTFOLIO_DATA.resume.pdfUrl;
+      if (!url) {
+        event.preventDefault();
+        showToast(`${label} is in Placeholder Mode. Set PORTFOLIO_DATA.${configKey} to link your real PDF.`);
+      }
+    }
+
+    // Helper: Render a PDF or Image embed if URL is provided, else a clean placeholder box
+    function renderDocumentEmbed(containerId, fileUrl, label, configHint) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+
+      if (!fileUrl) {
+        el.innerHTML = `
+          <div class="rounded-md bg-obsidian border border-dashed border-zinc-700 p-6 text-center space-y-1.5">
+            <div class="text-xs font-medium text-zinc-300">${label} — Document Embed Slot</div>
+            <p class="text-[11px] text-zinc-500">Add a PDF or JPG path to <code class="font-script text-amberprod">${configHint}</code> to embed your exported file here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (fileUrl.toLowerCase().endsWith('.pdf')) {
+        el.innerHTML = `<iframe src="${fileUrl}" class="w-full h-[640px] rounded border hairline bg-white" title="${label}"></iframe>`;
+      } else {
+        el.innerHTML = `<img src="${fileUrl}" alt="${label}" class="w-full h-auto rounded border hairline mx-auto" />`;
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION & RENDERERS
+    // =========================================================================
+    function initProfileAndResume() {
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+      document.getElementById('hero-bio').textContent = PORTFOLIO_DATA.profile.bio;
+      document.getElementById('resume-email').textContent = PORTFOLIO_DATA.profile.email;
+      document.getElementById('resume-phone').textContent = PORTFOLIO_DATA.profile.phone;
+
+      // Hero Image if provided
+      if (PORTFOLIO_DATA.profile.heroImage) {
+        document.getElementById('hero-image-container').innerHTML = `
+          <img src="${PORTFOLIO_DATA.profile.heroImage}" alt="${PORTFOLIO_DATA.profile.name}" class="w-full h-full object-cover" />
+        `;
+      }
+
+      // Resume PDF button
+      if (PORTFOLIO_DATA.resume.pdfUrl) {
+        document.getElementById('resume-pdf-btn').href = PORTFOLIO_DATA.resume.pdfUrl;
+      }
+      renderDocumentEmbed('resume-embed-slot', PORTFOLIO_DATA.resume.pdfUrl, 'Media-Forward Resume', 'PORTFOLIO_DATA.resume.pdfUrl');
+
+      // Resume Experience
+      document.getElementById('resume-experience-list').innerHTML = PORTFOLIO_DATA.resume.experience.map(exp => `
+        <div class="space-y-1">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between">
+            <div class="text-sm font-bold text-zinc-900">${exp.role}</div>
+            <div class="text-xs font-script text-zinc-500">${exp.dates}</div>
+          </div>
+          <div class="text-xs font-medium text-zinc-600">${exp.project}</div>
+          <ul class="list-disc pl-4 text-xs text-zinc-700 space-y-1 pt-1">
+            ${exp.bullets.map(b => `<li>${b}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+
+      // Resume Education
+      document.getElementById('resume-education-list').innerHTML = PORTFOLIO_DATA.resume.education.map(ed => `
+        <div class="space-y-0.5">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between">
+            <div class="text-sm font-bold text-zinc-900">${ed.degree}</div>
+            <div class="text-xs font-script text-zinc-500">${ed.dates}</div>
+          </div>
+          <div class="text-xs font-medium text-zinc-600">${ed.school}</div>
+          <p class="text-xs text-zinc-700 pt-1">${ed.details}</p>
+        </div>
+      `).join('');
+
+      // Resume Skills
+      document.getElementById('resume-skills-list').innerHTML = PORTFOLIO_DATA.resume.skills.map(sk => `
+        <div>
+          <div class="font-bold text-zinc-900">${sk.category}</div>
+          <div class="text-zinc-600">${sk.items}</div>
+        </div>
+      `).join('');
+
+      // Resume Honors
+      document.getElementById('resume-honors-list').innerHTML = PORTFOLIO_DATA.resume.honors.map(h => `<li>${h}</li>`).join('');
+    }
+
+    // =========================================================================
+    // TELEVISION COMMERCIAL LOGIC
+    // =========================================================================
+    function initCommercial() {
+      const scriptEl = document.getElementById('comm-script-viewer');
+      if (PORTFOLIO_DATA.commercial.scriptFileUrl) {
+        renderDocumentEmbed('comm-script-viewer', PORTFOLIO_DATA.commercial.scriptFileUrl, 'Color-Coded Commercial Script', 'PORTFOLIO_DATA.commercial.scriptFileUrl');
+      } else {
+        scriptEl.innerHTML = `
+          <div class="flex items-center justify-between border-b border-zinc-300 pb-3 mb-5 text-xs">
+            <span class="font-bold uppercase">Commercial Script — "Morning Ritual" (:30)</span>
+            <span class="text-zinc-500">Placeholder Preview (Swap via PORTFOLIO_DATA.commercial.scriptFileUrl)</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs leading-relaxed">
+            <div class="space-y-3">
+              <div class="font-bold uppercase text-zinc-500 border-b border-zinc-200 pb-1">Video / Action</div>
+              <p><strong>0:00 — INT. MODERN KITCHEN - DAY</strong><br/>Sunlight hits a <span class="hl-set">marble countertop</span>. <span class="hl-cast">SARAH</span> (28), in a <span class="hl-wardrobe">cream knit sweater</span>, pours steaming coffee from a <span class="hl-props">copper carafe</span>.</p>
+              <p><strong>0:12 — EXT. CITY BALCONY - DAY</strong><br/><span class="hl-sfx">SOFT STEAM</span> rises from the <span class="hl-props">ceramic mug</span> as <span class="hl-extras">COMMUTERS</span> move below.</p>
+            </div>
+            <div class="space-y-3">
+              <div class="font-bold uppercase text-zinc-500 border-b border-zinc-200 pb-1">Audio / VO</div>
+              <p><strong>SFX:</strong> Gentle pour, distant morning city ambience.</p>
+              <p><strong>VO (WARM):</strong> "Before the city wakes, take the first five minutes for yourself. Apex Roasters — crafted for the quiet start."</p>
+            </div>
+          </div>
+        `;
+      }
+
+      const bdEl = document.getElementById('comm-breakdown-viewer');
+      if (PORTFOLIO_DATA.commercial.breakdownFileUrl) {
+        renderDocumentEmbed('comm-breakdown-viewer', PORTFOLIO_DATA.commercial.breakdownFileUrl, 'Commercial Breakdown Sheet', 'PORTFOLIO_DATA.commercial.breakdownFileUrl');
+      } else {
+        bdEl.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b-2 border-zinc-900 pb-3 mb-5">
+            <h3 class="text-base font-bold uppercase tracking-wider">Television Commercial Breakdown Sheet</h3>
+            <span class="text-xs font-script text-zinc-500">Placeholder Preview</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-script bg-paperdark p-3 rounded border border-zinc-300 mb-5">
+            <div><span class="text-zinc-500 block text-[10px]">SCENE #</span><strong>1</strong></div>
+            <div><span class="text-zinc-500 block text-[10px]">INT / EXT</span><strong>INT</strong></div>
+            <div><span class="text-zinc-500 block text-[10px]">DAY / NIGHT</span><strong>DAY</strong></div>
+            <div><span class="text-zinc-500 block text-[10px]">PAGE COUNT</span><strong>4/8 Page (:12)</strong></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <div class="border border-zinc-300 rounded p-3"><div class="font-bold text-red-700 uppercase mb-1">Cast</div><div>1. Sarah (Principal)</div></div>
+            <div class="border border-zinc-300 rounded p-3"><div class="font-bold text-violet-700 uppercase mb-1">Props</div><div>Copper carafe, ceramic mug, coffee beans</div></div>
+            <div class="border border-zinc-300 rounded p-3"><div class="font-bold text-orange-700 uppercase mb-1">Wardrobe</div><div>Cream knit sweater, linen trousers</div></div>
+            <div class="border border-zinc-300 rounded p-3"><div class="font-bold text-zinc-700 uppercase mb-1">Production Notes</div><div>Hero product shot requires macro lens &amp; food stylist</div></div>
+          </div>
+        `;
+      }
+    }
+
+    function switchCommercialTab(tab) {
+      const isScript = tab === 'script';
+      document.getElementById('comm-view-script').classList.toggle('hidden', !isScript);
+      document.getElementById('comm-view-breakdown').classList.toggle('hidden', isScript);
+
+      const btnScript = document.getElementById('comm-tab-script');
+      const btnBreakdown = document.getElementById('comm-tab-breakdown');
+      if (isScript) {
+        btnScript.className = 'px-4 py-2 rounded text-xs font-semibold tracking-wider uppercase bg-amberprod text-obsidian transition';
+        btnBreakdown.className = 'px-4 py-2 rounded text-xs font-medium tracking-wider uppercase text-zinc-300 hover:text-white transition';
+      } else {
+        btnBreakdown.className = 'px-4 py-2 rounded text-xs font-semibold tracking-wider uppercase bg-amberprod text-obsidian transition';
+        btnScript.className = 'px-4 py-2 rounded text-xs font-medium tracking-wider uppercase text-zinc-300 hover:text-white transition';
+      }
+    }
+
+    // =========================================================================
+    // AICP 2023 BUDGET LOGIC
+    // =========================================================================
+    function formatUSD(num) {
+      return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(num || 0);
+    }
+
+    function initAicpBudget() {
+      const b = PORTFOLIO_DATA.budget.banner;
+      document.getElementById('aicp-banner-grid').innerHTML = `
+        <div class="bg-obsidian/70 p-3 rounded border hairline"><div class="text-[10px] text-zinc-500 uppercase font-script">Production Co.</div><div class="text-white font-medium mt-0.5">${b.productionCompany}</div></div>
+        <div class="bg-obsidian/70 p-3 rounded border hairline"><div class="text-[10px] text-zinc-500 uppercase font-script">Client</div><div class="text-white font-medium mt-0.5">${b.client}</div></div>
+        <div class="bg-obsidian/70 p-3 rounded border hairline"><div class="text-[10px] text-zinc-500 uppercase font-script">Agency</div><div class="text-white font-medium mt-0.5">${b.agency}</div></div>
+        <div class="bg-obsidian/70 p-3 rounded border hairline"><div class="text-[10px] text-zinc-500 uppercase font-script">Spot Title</div><div class="text-white font-medium mt-0.5">${b.spotTitle}</div></div>
+        <div class="bg-obsidian/70 p-3 rounded border hairline"><div class="text-[10px] text-zinc-500 uppercase font-script">Prep Days</div><div class="text-white font-medium mt-0.5">${b.prepDays}</div></div>
+        <div class="bg-obsidian/70 p-3 rounded border hairline"><div class="text-[10px] text-zinc-500 uppercase font-script">Shoot Days</div><div class="text-white font-medium mt-0.5">${b.shootDays}</div></div>
+      `;
+
+      renderAicpTable();
+      renderAicpPacketControls();
+      selectAicpPage(0);
+    }
+
+    function renderAicpTable() {
+      const tbody = document.getElementById('aicp-table-body');
+      tbody.innerHTML = PORTFOLIO_DATA.budget.sectionsAK.map((row, idx) => `
+        <tr>
+          <td class="py-2.5 pr-3 font-script font-bold text-zinc-700">${row.code}</td>
+          <td class="py-2.5 pr-3 text-zinc-800">${row.label}</td>
+          <td class="py-2.5 text-right">
+            <input type="number" min="0" step="100" value="${row.amount}" oninput="updateAicpAmount(${idx}, this.value)" class="w-28 text-right font-script bg-white border border-zinc-300 rounded px-2 py-1 text-xs text-zinc-900 focus:outline-none focus:border-amberprod" aria-label="${row.label}" />
+          </td>
+        </tr>
+      `).join('');
+      recalcAicpTotals();
+    }
+
+    function updateAicpAmount(idx, val) {
+      PORTFOLIO_DATA.budget.sectionsAK[idx].amount = parseFloat(val) || 0;
+      recalcAicpTotals();
+    }
+
+    function recalcAicpTotals() {
+      const subtotalAK = PORTFOLIO_DATA.budget.sectionsAK.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+      // Insurance: $1.25 per $100 of net insurable costs (1.25%)
+      const insurance = subtotalAK * 0.0125;
+      // Production Company Fee (Markup): 20% of applicable production costs in Sections A–K
+      const prodFee = subtotalAK * 0.20;
+      const grandTotal = subtotalAK + insurance + prodFee;
+
+      document.getElementById('aicp-subtotal-ak').textContent = formatUSD(subtotalAK);
+      document.getElementById('aicp-insurance').textContent = formatUSD(insurance);
+      document.getElementById('aicp-prod-fee').textContent = formatUSD(prodFee);
+      document.getElementById('aicp-grand-total').textContent = formatUSD(grandTotal);
+    }
+
+    function toggleAicpSummary() {
+      isAicpSummaryVisible = !isAicpSummaryVisible;
+      document.getElementById('aicp-summary-panel').classList.toggle('hidden', !isAicpSummaryVisible);
+      document.getElementById('toggle-aicp-summary-btn').textContent = isAicpSummaryVisible ? 'Hide Bid Summary' : 'Show Bid Summary';
+    }
+
+    function renderAicpPacketControls() {
+      const container = document.getElementById('aicp-page-buttons');
+      container.innerHTML = PORTFOLIO_DATA.budget.packetPages.map((p, idx) => `
+        <button onclick="selectAicpPage(${idx})" id="aicp-pg-btn-${idx}" class="px-3 py-1.5 rounded text-xs font-medium transition ${idx === currentAicpPage ? 'bg-amberprod text-obsidian font-semibold' : 'bg-obsidian border hairline text-zinc-300 hover:text-white'}">
+          Pg ${idx + 1}
+        </button>
+      `).join('');
+    }
+
+    function selectAicpPage(idx) {
+      currentAicpPage = idx;
+      renderAicpPacketControls();
+      const page = PORTFOLIO_DATA.budget.packetPages[idx];
+      renderDocumentEmbed('aicp-page-viewer', page.fileUrl, page.label, `PORTFOLIO_DATA.budget.packetPages[${idx}].fileUrl`);
+    }
+
+    // =========================================================================
+    // THEATRICAL SCRIPT PROJECT — BOOK-FORM VIEWER & 5 SUB-DOCUMENTS
+    // =========================================================================
+    function initTheatrical() {
+      const selector = document.getElementById('spread-selector');
+      selector.innerHTML = PORTFOLIO_DATA.theatrical.bookSpreads.map((sp, idx) => `
+        <option value="${idx}">${sp.label}</option>
+      `).join('');
+
+      renderBookSpread();
+
+      // Render embed slots for the 5 required documents
+      const docs = PORTFOLIO_DATA.theatrical.documents;
+      renderDocumentEmbed('embed-slot-dood', docs.dood, 'Actors Day Out of Days (DOOD)', 'PORTFOLIO_DATA.theatrical.documents.dood');
+      renderDocumentEmbed('embed-slot-cast', docs.cast, 'Cast List', 'PORTFOLIO_DATA.theatrical.documents.cast');
+      renderDocumentEmbed('embed-slot-locations', docs.locations, 'Location List', 'PORTFOLIO_DATA.theatrical.documents.locations');
+      renderDocumentEmbed('embed-slot-schedule', docs.schedule, 'Shooting Schedule / Oneliner', 'PORTFOLIO_DATA.theatrical.documents.schedule');
+      renderDocumentEmbed('embed-slot-stripboard', docs.stripboard, 'Stripboard', 'PORTFOLIO_DATA.theatrical.documents.stripboard');
+
+      // Call Sheet embed slot
+      renderDocumentEmbed('embed-slot-callsheet', PORTFOLIO_DATA.callsheet.fileUrl, 'Typed Call Sheet (Extra Credit)', 'PORTFOLIO_DATA.callsheet.fileUrl');
+    }
+
+    function renderBookSpread() {
+      const spreads = PORTFOLIO_DATA.theatrical.bookSpreads;
+      const spread = spreads[currentSpreadIndex];
+      const container = document.getElementById('book-spread-container');
+
+      document.getElementById('spread-selector').value = currentSpreadIndex;
+      document.getElementById('btn-prev-spread').disabled = currentSpreadIndex === 0;
+      document.getElementById('btn-next-spread').disabled = currentSpreadIndex === spreads.length - 1;
+
+      if (spread.isCover) {
+        // Spread 0: Closed Book Cover (Title Page on the right)
+        const rightContent = spread.rightImageUrl
+          ? `<img src="${spread.rightImageUrl}" alt="${spread.rightTitle}" class="w-full h-full object-contain" />`
+          : spread.rightHtml;
+
+        container.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2">
+            <div class="hidden md:flex items-center justify-center p-8 text-xs font-script text-zinc-600">
+              <span>[ Closed Book — Click "Next Page" to open ]</span>
+            </div>
+            <div class="bg-paper rounded-r-md rounded-l-sm p-6 sm:p-10 min-h-[520px] book-cover-shadow border border-zinc-300 flex flex-col">
+              <div class="text-[10px] font-script uppercase tracking-widest text-zinc-400 border-b border-zinc-200 pb-2 mb-4">${spread.rightTitle}</div>
+              <div class="flex-1">${rightContent}</div>
+            </div>
+          </div>
+        `;
+      } else {
+        // Open Book Spread: Left = Notes | Right = Color-Coded Script Page
+        const leftContent = spread.leftImageUrl
+          ? `<img src="${spread.leftImageUrl}" alt="${spread.leftTitle}" class="w-full h-full object-contain" />`
+          : spread.leftHtml;
+
+        const rightContent = spread.rightImageUrl
+          ? `<img src="${spread.rightImageUrl}" alt="${spread.rightTitle}" class="w-full h-full object-contain" />`
+          : spread.rightHtml;
+
+        container.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 rounded-md overflow-hidden shadow-2xl border border-zinc-700/60">
+            <!-- Left Page (Notes) -->
+            <div class="bg-paperdark p-6 sm:p-9 min-h-[520px] book-left-page border-b md:border-b-0 md:border-r border-zinc-300 flex flex-col">
+              <div class="text-[10px] font-script uppercase tracking-widest text-zinc-500 border-b border-zinc-300 pb-2 mb-4">${spread.leftTitle}</div>
+              <div class="flex-1">${leftContent}</div>
+            </div>
+            <!-- Right Page (Color-Coded Script) -->
+            <div class="bg-paper p-6 sm:p-9 min-h-[520px] book-right-page flex flex-col">
+              <div class="text-[10px] font-script uppercase tracking-widest text-zinc-500 border-b border-zinc-300 pb-2 mb-4">${spread.rightTitle}</div>
+              <div class="flex-1">${rightContent}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('book-spread-caption').textContent = `Spread ${currentSpreadIndex} of ${spreads.length - 1} — ${spread.label}`;
+    }
+
+    function prevSpread() {
+      if (currentSpreadIndex > 0) {
+        currentSpreadIndex--;
+        renderBookSpread();
+      }
+    }
+
+    function nextSpread() {
+      if (currentSpreadIndex < PORTFOLIO_DATA.theatrical.bookSpreads.length - 1) {
+        currentSpreadIndex++;
+        renderBookSpread();
+      }
+    }
+
+    function goToSpread(idx) {
+      currentSpreadIndex = idx;
+      renderBookSpread();
+    }
+
+    function toggleBookZoom() {
+      const stage = document.getElementById('book-stage');
+      const btn = document.getElementById('btn-book-zoom');
+      isBookZoomed = !isBookZoomed;
+      if (isBookZoomed) {
+        stage.classList.add('fixed', 'inset-0', 'z-50', 'bg-obsidian', 'overflow-y-auto', 'p-6', 'sm:p-10');
+        btn.textContent = 'Exit Full-Screen';
+        // Add floating close button in fullscreen
+        if (!document.getElementById('fs-close-btn')) {
+          const closeBtn = document.createElement('button');
+          closeBtn.id = 'fs-close-btn';
+          closeBtn.textContent = 'Exit Full-Screen (Esc)';
+          closeBtn.onclick = toggleBookZoom;
+          closeBtn.className = 'fixed top-4 right-4 z-50 px-4 py-2 rounded bg-amberprod text-obsidian text-xs font-semibold uppercase tracking-wider shadow-xl';
+          document.body.appendChild(closeBtn);
+        }
+      } else {
+        stage.classList.remove('fixed', 'inset-0', 'z-50', 'bg-obsidian', 'overflow-y-auto', 'p-6', 'sm:p-10');
+        btn.textContent = 'Full-Screen / Zoom';
+        const closeBtn = document.getElementById('fs-close-btn');
+        if (closeBtn) closeBtn.remove();
+      }
+    }
+
+    function switchTheatricalTab(tabId) {
+      document.querySelectorAll('.theatrical-subview').forEach(el => el.classList.add('hidden'));
+      document.getElementById('theatrical-view-' + tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.theatrical-tab-btn').forEach(btn => {
+        if (btn.dataset.theatricalTab === tabId) {
+          btn.className = 'theatrical-tab-btn px-3.5 py-2 rounded-md text-xs font-semibold tracking-wider uppercase bg-amberprod text-obsidian transition';
+        } else {
+          btn.className = 'theatrical-tab-btn px-3.5 py-2 rounded-md text-xs font-medium tracking-wider uppercase bg-charcoal border hairline text-zinc-300 hover:text-white transition';
+        }
+      });
+    }
+
+    // Keyboard support for Book-Form Script Viewer
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isBookZoomed) {
+        toggleBookZoom();
+      }
+      if (currentSection === 'theatrical' && !document.getElementById('theatrical-view-book').classList.contains('hidden')) {
+        if (e.key === 'ArrowRight') nextSpread();
+        if (e.key === 'ArrowLeft') prevSpread();
+      }
+    });
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      initProfileAndResume();
+      initCommercial();
+      initAicpBudget();
+      initTheatrical();
+      navigateTo('home');
+    });
+  </script>
+</body>
+</html>
